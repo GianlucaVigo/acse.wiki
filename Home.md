@@ -1,4 +1,4 @@
-Currently there are available my personal solutions to the following Laboratory FOR exams:
+Currently there are available my personal solutions to the following Laboratory FLC exams:
 * 17/01/25 -> ternary **operator**
 * 04/07/24 -> tri **operator**
 * 13/06/24 -> if-repeat-until _statement_
