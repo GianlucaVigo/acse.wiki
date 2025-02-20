@@ -119,6 +119,23 @@ _//$5 register holds the exp3 value_
 
 `}`
 
+## Visual Representation
+
+![250117_Visual](https://github.com/user-attachments/assets/529ec671-81ea-42b3-84d8-35ef6f834760)
+
+
 ## NB
 
 * there's no explicit method that gives the possibility to store a value of a register into an other one, so that's why when we need to store in the result register ($$) the value contained in, for instance, register 5 ($5), we perform an ADDI/ADD operation in which one addend is 0/REG_0 and the second one $5.
+
+> `$$ = $5 + REG_0 (or 0)`
+
+* here's an image to show how the register naming works:
+![250117_RegisterNumbering](https://github.com/user-attachments/assets/b7d5a744-00fa-4c9f-9e5e-d67c88c7b315)
+* labels require first the **creation**
+
+> `LABELNAME = createLabel(program)`
+
+ then the **assignment**
+
+> `assignLabel(program, LABELNAME)`
