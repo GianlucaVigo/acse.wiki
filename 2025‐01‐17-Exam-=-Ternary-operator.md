@@ -1,5 +1,5 @@
 ## New feature
-This exam is requesting the definition of the **ternary operator**
+This [exam](https://github.com/GianlucaVigo/acse/tree/25-01-17) is requesting the definition of the **ternary operator**
 
 ## How does the feature work?
 The ternary operator has the following syntax:
