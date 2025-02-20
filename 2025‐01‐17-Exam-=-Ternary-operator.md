@@ -123,6 +123,21 @@ _//$5 register holds the exp3 value_
 
 ![250117_Visual](https://github.com/user-attachments/assets/529ec671-81ea-42b3-84d8-35ef6f834760)
 
+## Testing
+
+1) run the command `make all` in order to let the compiler be aware about the new features/modifications
+
+2) added the tests/ternary/ternary.c file
+
+3) run the command `./bin/acse ./tests/ternary/ternary.c -o ./tests/ternary/ternary.asm` to translate c code into assembly
+
+4) run the command `./bin/asrv32im ./tests/ternary/ternary.asm -o ./tests/ternary/ternary.o` to translate assembly file into an object one
+
+5) run the command `./bin/simrv32im ./tests/ternary/ternary.o` to run the object file
+
+6) see the results
+
+![250117_Results](https://github.com/user-attachments/assets/edfd5262-be39-42f1-9d1e-4999779d5b98)
 
 ## NB
 
