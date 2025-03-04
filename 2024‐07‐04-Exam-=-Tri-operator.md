@@ -97,7 +97,7 @@ _//Tn = [n*(n+1)]/2_
 
 ## Visual Representation
 
-![250117_Visual](https://github.com/user-attachments/assets/529ec671-81ea-42b3-84d8-35ef6f834760)
+
 
 ## Testing
 
@@ -113,7 +113,7 @@ _//Tn = [n*(n+1)]/2_
 
 6) see the results
 
-![250117_Results](https://github.com/user-attachments/assets/edfd5262-be39-42f1-9d1e-4999779d5b98)
+
 
 ## NB
 
@@ -122,7 +122,8 @@ _//Tn = [n*(n+1)]/2_
 > `$$ = $5 + REG_0 (or 0)`
 
 * here's an image to show how the register naming works:
-![250117_RegisterNumbering](https://github.com/user-attachments/assets/b7d5a744-00fa-4c9f-9e5e-d67c88c7b315)
+
+
 * labels require first the **creation**
 
 > `LABELNAME = createLabel(program)`
