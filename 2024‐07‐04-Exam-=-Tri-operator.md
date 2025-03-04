@@ -113,7 +113,7 @@ _//Tn = [n*(n+1)]/2_
 
 6) see the results
 
-
+![240704_Result](https://github.com/user-attachments/assets/58bd2502-7e6a-4091-b7c4-ab568dc60dd7)
 
 ## NB
 
