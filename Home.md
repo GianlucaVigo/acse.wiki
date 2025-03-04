@@ -1,6 +1,6 @@
 Currently there are available my personal solutions to the following Laboratory FLC exams:
 * [17/01/25](https://github.com/GianlucaVigo/acse/wiki/2025%E2%80%9001%E2%80%9017-Exam-=-Ternary-operator) -> ternary **operator**
-* 04/07/24 -> tri **operator**
+* [04/07/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-=-Tri-operator) -> tri **operator**
 * 13/06/24 -> if-repeat-until _statement_
 * 13/02/24 -> pick **operator**
 * 25/01/24 -> repeat_exp _statement_
