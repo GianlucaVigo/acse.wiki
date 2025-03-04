@@ -2,38 +2,48 @@
 This [exam](https://github.com/GianlucaVigo/acse/tree/24-07-04) is requesting the definition of the **tri operator**
 
 ## How does the feature work?
-The ternary operator has the following syntax:
+Triangular numbers are integers that count objects arranged in a triangle. The value of the n_th triangular number is defined by the following equation:
 
->  **exp1 ? exp2 : exp3**
+> **T(n) = [n(n+1)]/2**
+
+Examples:
+* T(1) = 1
+* T(2) = 3
+* T(3) = 6
+* T(4) = 10
+* T(5) = 15
+* ...
+
+The tri operator has the following syntax:
+
+>  **tri(_exp_)**
 
 in which:
-* _exp1_: condition to evaluate
-* _exp2_: value returned if the condition is TRUE
-* _exp3_: value returned if the condition is FALSE
+* _exp_: index of the triangular number to compute 
 
 Moreover:
-* lowest priority of all operators
-* left-associative
+* the **tri** operator is applicable to to negative numbers, but it always returns zero.
+> T(n <= 0) = 0
 
 ## Code example
-`int a;`
+`int i = 0;`
 
-`a = 10;`
+`while (i < 10) {`
 
-`a = (a > 5 ? 5 : 15) + 3;`
+> `write(tri(i + 1)); // print T_1, T_2, ..., T_10` 
 
-`write(a==8 ? 1 : 0) // prints 1`
+> `i = i + 1;`
+
+`}`
 
 ## Resolution
 **scanner.l**
 
-I need to include the ternary operator new tokens: in particular the question mark (?) and the colon (:), so that they can be recognized.
+I need to include the **tri** operator new token: in particular the tri token, so that it can be recognized.
 
-`"?"                       { return QUESTION; }`
+`"tri"                       { return TRI_OP; }`
 
-`":"                       { return COLON; }`
-
-whenever in a program the scanner sees ? or :, it returns QUESTION and COLON respectively.
+whenever in a program the scanner sees **tri**, it returns TRI_OP.
 
 **parser.y**
 
@@ -41,37 +51,9 @@ In the parser file there will be the majority of the work.
 
 1. token declaration
 
-`%token QUESTION COLON`
+`%token TRI_OP`
 
-2. associativity and precedence
-
-**`%left QUESTION COLON`**
-
-`%left OROR`
-
-`%left ANDAND`
-
-`%left OR_OP`
-
-`%left XOR_OP`
-
-`%left AND_OP`
-
-`%left EQ NOTEQ`
-
-`%left LT GT LTEQ GTEQ`
-
-`%left SHL_OP SHR_OP`
-
-`%left PLUS MINUS`
-
-`%left MUL_OP DIV_OP MOD_OP`
-
-`%right NOT_OP`
-
-where 'left' is indicating the associativity and the 'rank/position' instead the precedence: so the lowest (going top-down: from lowest to highest).
-
-3. Since the ternary operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
+2. Since the TRI operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
 
 `exp`
 
@@ -79,43 +61,37 @@ where 'left' is indicating the associativity and the 'rank/position' instead the
 
 `...`
 
-`| exp QUESTION exp COLON exp` _//the structure of the ternary operator_
+`| TRI_OP LPAR exp RPAR` _//the structure of the tri operator_
 
 `{`
 
 `$$ = getNewRegister(program);` _//the operator value that will be returned must be stored always in the $$ register_
 
-_//label creation:_
+`genADDI(program, $$, REG_0, 0);` _//initialize the result to return to zero_
 
-`t_label *Else = createLabel(program);` _//one for the ELSE part_
+`t_label *l_End = createLabel(program);` _//label pointing to the end of the operator program_
 
-` t_label *End = createLabel(program);` _//one for the END of the program_
+_//jump to the l_End label, if exp <= zero_
 
-_//check the value of the first exp: 0(false) -jump-> Else label, 1(true) -> next instr._
+`genBLE(program, $3, REG_0, l_End);`
 
-_//$1 register holds the exp1 value_
+_//new temporary register_
 
-_//REG_0 is a special register containing 0 (zero)_
+`t_regID tmp = getNewRegister(program);`
 
-`genBEQ(program, $1, REG_0, Else);`
+_//n = exp, tmp = n + 1_
 
-_//TRUE case: exp2 will be returned_
+`genADDI(program, tmp, $3, 1);`
 
-_//$3 register holds the exp2 value_
+_//Tn = n*(n+1)_
 
-`genADDI(program, $$, $3, 0);`
+`genMUL(program, $$, $3, tmp);`
 
-`genJ(program, End);` _//the value in $$ is the correct one so I can jump at the end of the program_
+_//Tn = [n*(n+1)]/2_
 
-_//FALSE case (after the :)_
+`genDIVI(program, $$, $$, 2);`
 
-`assignLabel(program, Else);`
-
-_//$5 register holds the exp3 value_
-
-`genADDI(program, $$, $5, 0);` _//exp3 will be returned_
-
-`assignLabel(program, End);` _//end of the program_
+`assignLabel(program, l_End);` _//end of the operator_
 
 `}`
 
@@ -127,13 +103,13 @@ _//$5 register holds the exp3 value_
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/ternary/ternary.c](https://github.com/GianlucaVigo/acse/wiki/2025%E2%80%9001%E2%80%9017-Exam-=-Ternary-operator#code-example) file
+2) added the [tests/tri/tri.c](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-%3D-Tri-operator/_edit#code-example) file
 
-3) run the command `./bin/acse ./tests/ternary/ternary.c -o ./tests/ternary/ternary.asm` to translate c code into assembly
+3) run the command `./bin/acse ./tests/tri/tri.c -o ./tests/tri/tri.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/ternary/ternary.asm -o ./tests/ternary/ternary.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/tri/tri.asm -o ./tests/tri/tri.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/ternary/ternary.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/tri/tri.o` to run the object file
 
 6) see the results
 
