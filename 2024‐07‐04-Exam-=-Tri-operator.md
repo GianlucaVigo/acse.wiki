@@ -97,7 +97,7 @@ _//Tn = [n*(n+1)]/2_
 
 ## Visual Representation
 
-
+![IMG_0018](https://github.com/user-attachments/assets/013c5c18-1623-4a97-ae05-3a993ba4c419)
 
 ## Testing
 
@@ -123,6 +123,7 @@ _//Tn = [n*(n+1)]/2_
 
 * here's an image to show how the register naming works:
 
+![IMG_0017](https://github.com/user-attachments/assets/4a87a595-a5f6-4d2d-ab7a-a9b8749de21d)
 
 * labels require first the **creation**
 
