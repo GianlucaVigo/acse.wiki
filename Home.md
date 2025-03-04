@@ -4,7 +4,7 @@ Currently there are available my personal solutions to the following Laboratory 
 * 13/06/24 -> if-repeat-until _statement_
 * 13/02/24 -> pick **operator**
 * 25/01/24 -> repeat_exp _statement_
-* 04/09/23 -> cswap **operator**
+* 04/09/23 -> cswap _statement_
 * 30/06/23 -> software emulated division **operator**
 
 
