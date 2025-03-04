@@ -103,7 +103,7 @@ _//Tn = [n*(n+1)]/2_
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/tri/tri.c](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-%3D-Tri-operator/_edit#code-example) file
+2) added the [tests/tri/tri.c](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-=-Tri-operator#code-example) file
 
 3) run the command `./bin/acse ./tests/tri/tri.c -o ./tests/tri/tri.asm` to translate c code into assembly
 
