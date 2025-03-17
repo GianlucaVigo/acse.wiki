@@ -3,7 +3,7 @@
 Currently there are available my **personal** solutions to the following Laboratory FLC exams:
 * [17/01/25](https://github.com/GianlucaVigo/acse/wiki/2025%E2%80%9001%E2%80%9017-Exam-=-Ternary-operator) -> ternary **operator**
 * [04/07/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-=-Tri-operator) -> tri **operator**
-* 13/06/24 -> if-repeat-until _statement_
+* [13/06/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9006%E2%80%9013-Exam-=-if%E2%80%90repeat%E2%80%90until-statement) -> if-repeat-until _statement_
 * 13/02/24 -> pick **operator**
 * 25/01/24 -> repeat_exp _statement_
 * 04/09/23 -> cswap _statement_
@@ -18,7 +18,7 @@ Currently there are available my **personal** solutions to the following Laborat
 * 30/06/23 -> software emulated division **operator**
 
 ### Statement
-* 13/06/24 -> if-repeat-until _statement_
+* [13/06/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9006%E2%80%9013-Exam-=-if%E2%80%90repeat%E2%80%90until-statement) -> if-repeat-until _statement_
 * 25/01/24 -> repeat_exp _statement_
 * 04/09/23 -> cswap _statement_
 * 06/02/23 -> modified assignment _statement_
