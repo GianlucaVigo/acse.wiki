@@ -207,7 +207,13 @@ since the IF_REPEAT token has a semantic value, I specify it in an other section
 
 6) see the results
 
+input: 2
 
+![240613_Result 2](https://github.com/user-attachments/assets/78d4a7de-33d9-4f68-9f10-21403fcd7439)
+
+input: 5
+
+![240613_Result 5](https://github.com/user-attachments/assets/9f9cd2a0-5189-44ce-9ed2-b9deeea6a68f)
 
 ## NB
 
