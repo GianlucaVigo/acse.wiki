@@ -191,7 +191,7 @@ since the IF_REPEAT token has a semantic value, I specify it in an other section
 
 ## Visual Representation
 
-
+![240613 Visual Rep](https://github.com/user-attachments/assets/9c1602e3-9bdf-4656-a724-890f61e8c9cc)
 
 ## Testing
 
@@ -223,7 +223,7 @@ input: 5
 
 * here's an image to show how the register naming works:
 
-
+![240613 RegNums](https://github.com/user-attachments/assets/2d015ed1-d923-4743-9cab-955286d6facc)
 
 * labels require first the **creation**
 
