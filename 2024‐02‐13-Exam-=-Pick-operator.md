@@ -220,6 +220,7 @@ In the parser file there will be the majority of the work.
 
 6) see the results
 
+![240213_Result](https://github.com/user-attachments/assets/d4438b41-c47d-4be8-a9c5-ae0daba047ce)
 
 ## NB
 
