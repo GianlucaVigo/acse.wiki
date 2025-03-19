@@ -232,6 +232,14 @@ In the parser file there will be the majority of the work.
 
 ![240213-RegNum](https://github.com/user-attachments/assets/05b45e09-0592-4952-b536-fee3ede22dd3)
 
+* here's an image to show how the n-th bit of _exp_ can be retrieved.
+
+> * the green operation is a SHIFT TO RIGHT one
+> * the blue operation is an AND with a single bit set to 1
+> * in yellow the result of the check (when we find the first bit set to one, we can access the array at position specified by the green operation)
+
+![240213-Check](https://github.com/user-attachments/assets/f871bc90-2dbc-46d9-81ea-f640e88a0fee)
+
 * labels require first the **creation**
 
 > `LABELNAME = createLabel(program)`
@@ -239,3 +247,44 @@ In the parser file there will be the majority of the work.
  then the **assignment**
 
 > `assignLabel(program, LABELNAME)`
+
+* scalar/array variable **DECLARATION** works in the following way:
+
+![immagine](https://github.com/user-attachments/assets/cc37a867-aaac-4959-bf74-4c1ea86b9e13)
+
+so that it is of type **t_symbol**.
+
+whenever in the program there's a _var_id_, we retrieve a pointer to a **t_symbol** element
+
+![immagine](https://github.com/user-attachments/assets/9f0cca19-38b7-4213-84d6-21762df82156)
+
+... as in this situation ...
+
+![immagine](https://github.com/user-attachments/assets/3eaec366-859a-45e0-9584-abd1a681981c)
+
+ ... so that $3 (IDENTIFIER of a scalar/array variable) will be of type **t_symbol*** (pointer to t_symbol element) which has the following struct:
+
+![immagine](https://github.com/user-attachments/assets/25fec4f9-2ea3-48e8-91f1-ad20358554d5)
+
+because of this, I can use the `isArray()` function, which is characterized by this syntax:
+
+![immagine](https://github.com/user-attachments/assets/e2a75ba8-41d1-49ec-8bc7-60c244850f4f)
+
+![immagine](https://github.com/user-attachments/assets/93f6ded1-2b81-499c-a4a2-62dc315db73e)
+
+Moreover, I can access to all the t_symbol fields through the dereference operator (->)
+
+![immagine](https://github.com/user-attachments/assets/d4d9092d-1782-4edd-a6a1-c241896326b2)
+
+* when we're dealing with arrays, always refer to the following functions:
+
+> * ARRAY (reference + index) -> REGISTER
+
+> ![immagine](https://github.com/user-attachments/assets/77c8d7ca-f528-4d15-a5ab-00929c84d15d)
+
+> * REGISTER/CONSTANT -> ARRAY (reference + index)
+
+> ![immagine](https://github.com/user-attachments/assets/443c8ba9-8cb5-41fa-9f84-b5bd571d97e2)
+
+these enable the data motion between arrays and registers.
+
