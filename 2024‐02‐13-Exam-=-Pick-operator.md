@@ -204,7 +204,7 @@ In the parser file there will be the majority of the work.
 
 ## Visual Representation
 
-
+![240213-VisualRep](https://github.com/user-attachments/assets/9c0e55ae-8b8e-40fb-9bf3-442f9772caef)
 
 ## Testing
 
