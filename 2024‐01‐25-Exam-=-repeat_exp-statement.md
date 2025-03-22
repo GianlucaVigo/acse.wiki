@@ -63,20 +63,19 @@ whenever in a program the scanner sees **repeat_exp**, it will return REPEAT_EXP
 
 TO CONTINUE
 
-I need to associate to the IF_REPEAT token a semantic value. 
+I need to associate to the REPEAT_EXP token a semantic value. 
 
-This means that I'm associating to the IF_REPEAT token two informations:
-* exit label
-* loop label
-that will always be necessary whenever a if-repeat-until statement is inserted in the code.
+This means that I'm associating to the REPEAT_EXP token two informations:
+* end label
+* startLoop label
+that will always be necessary whenever a repeat_exp statement is inserted in the code.
 
-`typedef struct {`
-
-`  t_label *exit;`
-
-`  t_label *loop;`
-
-`} t_ifRepeatStmt;`
+```c
+typedef struct {
+  t_label *end;
+  t_label *startLoop;
+} t_repeat_expStmt;
+```
 
 ***
 
@@ -86,137 +85,120 @@ In the parser file there will be the majority of the work.
 
 1. union declaration
 
-`%union {`
+```c
+%union {
+  int integer;
+  char *string;
+  t_regID reg;
+  t_symbol *var;
+  t_listNode *list;
+  t_label *label;
+  t_ifStmt ifStmt;
+  t_whileStmt whileStmt;
 
-`  int integer;`
+  t_repeat_expStmt repeat_expStmt;
 
-`  char *string;`
+}
+```
 
-`  t_regID reg;`
-
-`  t_symbol *var;`
-
-`  t_listNode *list;`
-
-`  t_label *label;`
-
-`  t_ifStmt ifStmt;`
-
-`  t_whileStmt whileStmt;`
-
-**`  t_ifRepeatStmt ifRepeatStmt;`**
-
-`}`
-
-through this declaration we can use "ifRepeatStmt" as an alternative of "t_ifRepeatStmt" in the code.
+through this declaration we can use "repeat_expStmt" as an alternative of "t_repeat_expStmt" in the code.
 
 2. token declaration
 
-`%token UNTIL`
+Since the REPEAT_EXP token has a semantic value, I specify it in an other section:
 
-since the IF_REPEAT token has a semantic value, I specify it in an other section:
+```C
+// These are the tokens with a semantic value.
+%token <ifStmt> IF
+%token <whileStmt> WHILE
+%token <label> DO
+%token <string> IDENTIFIER
+%token <integer> NUMBER
 
-`%token <ifStmt> IF`
+%token <repeat_expStmt> REPEAT_EXP
+```
 
-`%token <whileStmt> WHILE`
+3. Insert the REPEAT_EXP statement in the **list of statements** available.
 
-`%token <label> DO`
+```C
+statement
+  : assign_statement SEMI
+  | if_statement
+  | while_statement
+  | do_while_statement SEMI
+  | return_statement SEMI
+  | read_statement SEMI
+  | write_statement SEMI
 
-`%token <string> IDENTIFIER`
+  | repeat_exp_statement SEMI
 
-`%token <integer> NUMBER`
+  | SEMI
+;
+```
 
-**`%token <ifRepeatStmt> IF_REPEAT`**
+4. Since the **repeat_exp** is a statement, we need to inserted it from scratch.
 
-3. Insert the if-repeat-until statement in the **list of statements** available.
-
-`statement`
-
-`  : assign_statement SEMI`
-
-`  | if_statement`
-
-`  | while_statement`
-
-`  | do_while_statement SEMI`
-
-`  | return_statement SEMI`
-
-`  | read_statement SEMI`
-
-`  | write_statement SEMI`
-
-**`  | if_repeat_statement SEMI`**
-
-`  | SEMI`
-
-`;`
-
-4. Since the if-repeat-until is a statement we need to inserted it from scratch.
-
-`if_repeat_statement`
-
-`  : IF_REPEAT LPAR exp RPAR { `
-
-// creation of the two labels
-
-// - one for the end of the program
-
-`    $1.exit = createLabel(program);`
-
-// - one for indicating the starting point of the loop
-
-`    $1.loop = createLabel(program);`
+```c
+// 24-01-25 exam: repeat exp statement
+repeat_exp_statement
+  : REPEAT_EXP LPAR var_id ASSIGN exp COMMA exp
+  {
+    // variable initialization (var = exp1)
+    genStoreRegisterToVariable(program, $3, $5);
     
-// if exp1 (stored in ) is FALSE (= 0) the loop is NOT executed so -jump-> to end of the program
+    // define the "end" label associated to REPEAT_EXP token
+    $1.end = createLabel(program);
 
-// if exp1 is TRUE -> execute loops (go to next instruction)
+    // if exp2 <= 0, jump to the end of the program
+    genBLE(program, $7, REG_0, $1.end);
 
-`    genBEQ(program, $3, REG_0, $1.exit);`
-    
-// starting point of each loop
+    // initializing the counter (coming from exp2)
+    t_regID counter = getNewRegister(program);
+    genADD(program, counter, $7, REG_0);
 
-`    assignLabel(program, $1.loop);`
+    // define the "startLoop" label associated to REPEAT_EXP token + assignment
+    $1.startLoop = createLabel(program);
+    assignLabel(program, $1.startLoop);
 
-`  } code_block UNTIL LPAR exp RPAR {`
-    
-// executes the loop while exp2 is FALSE -jump-> loop label, when expr2 is TRUE the loop stops
+    // if counter == 0 -> jump to "end" label 
+    genBEQ(program, counter, REG_0, $1.end);
 
-`    genBEQ(program, $9, REG_0, .loop);`
-    
-// end of the statement
+    // update counter value (counter--)
+    genSUBI(program, counter, counter, 1);
 
-`    assignLabel(program, $1.exit);`
+  } COMMA exp RPAR {
 
-`  }`
+    // var = exp3
+    genStoreRegisterToVariable(program, $3, $10);
 
-`;`
+    // jump to startLoop label
+    genJ(program, $1.startLoop);
+
+    // "end" label assignment
+    assignLabel(program, $1.end);
+  }
+;
+```
 
 ## Visual Representation
 
-![240613 Visual Rep](https://github.com/user-attachments/assets/9c1602e3-9bdf-4656-a724-890f61e8c9cc)
+![240125-VisualRep](https://github.com/user-attachments/assets/5302c8e7-bdd1-460e-9430-7dd179ccb7ec)
 
 ## Testing
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/if-rep-until/if-rep.c](#code-example) file
+2) added the [tests/repeat_exp/repeat_exp.c](#code-example) file
 
-3) run the command `./bin/acse ./tests/if-rep-until/if-rep.c -o ./tests/if-rep-until/if-rep.asm` to translate c code into assembly
+3) run the command `./bin/acse ./tests/repeat_exp/repeat_exp.c -o ./tests/repeat_exp/repeat_exp.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/if-rep-until/if-rep.asm -o ./tests/if-rep-until/if-rep.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/repeat_exp/repeat_exp.asm -o ./tests/repeat_exp/repeat_exp.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/if-rep-until/if-rep.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/repeat_exp/repeat_exp.o` to run the object file
 
 6) see the results
 
-input: 2
 
-![240613_Result 2](https://github.com/user-attachments/assets/78d4a7de-33d9-4f68-9f10-21403fcd7439)
-
-input: 5
-
-![240613_Result 5](https://github.com/user-attachments/assets/9f9cd2a0-5189-44ce-9ed2-b9deeea6a68f)
 
 ## NB
 
@@ -226,7 +208,7 @@ input: 5
 
 * here's an image to show how the register naming works:
 
-![240613 RegNums](https://github.com/user-attachments/assets/2d015ed1-d923-4743-9cab-955286d6facc)
+![240125-RegNums](https://github.com/user-attachments/assets/3eb04af7-7be8-4c93-9e72-292391a70c4d)
 
 * labels require first the **creation**
 
