@@ -223,8 +223,8 @@ repeat_exp_statement
 Why do we need the struct? 
 In order to be able to refers to labels defined in different scopes/blocks! In fact:
 
-* * end label: in the first block I create it and I assign it in the second one. There are jump instructions that start from one block and land in the other one. 
+  ** end label: in the first block I create it and I assign it in the second one. There are jump instructions that start from one block and land in the other one. 
 
-* * startLoop: in the first block I create and assign it. There are jump instructions that start from one block and land in the other one.
+  ** startLoop: in the first block I create and assign it. There are jump instructions that start from one block and land in the other one.
 
 So that in both cases, I can't solve this issue by using common labels but they must be related to a common element which is the REPEAT_EXP ($1) token.
