@@ -198,7 +198,7 @@ repeat_exp_statement
 
 6) see the results
 
-
+![240125_Result](https://github.com/user-attachments/assets/ae79f2b7-489a-42fb-b62f-05c50bac7e7c)
 
 ## NB
 
@@ -217,3 +217,14 @@ repeat_exp_statement
  then the **assignment**
 
 > `assignLabel(program, LABELNAME)`
+
+* In this case, the "REPEAT_EXP" token has a related struct: whenever we have to access its fields, I can use the dotted notation. 
+
+Why do we need the struct? 
+In order to be able to refers to labels defined in different scopes/blocks! In fact:
+
+* * end label: in the first block I create it and I assign it in the second one. There are jump instructions that start from one block and land in the other one. 
+
+* * startLoop: in the first block I create and assign it. There are jump instructions that start from one block and land in the other one.
+
+So that in both cases, I can't solve this issue by using common labels but they must be related to a common element which is the REPEAT_EXP ($1) token.
