@@ -61,8 +61,6 @@ whenever in a program the scanner sees **repeat_exp**, it will return REPEAT_EXP
 
 **parser.h**
 
-TO CONTINUE
-
 I need to associate to the REPEAT_EXP token a semantic value. 
 
 This means that I'm associating to the REPEAT_EXP token two informations:
