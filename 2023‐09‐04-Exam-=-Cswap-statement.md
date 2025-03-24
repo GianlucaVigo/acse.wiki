@@ -48,33 +48,13 @@ write(b);
 ## Resolution
 **scanner.l**
 
-I need to include the **repeat_exp** statement new token: in particular the REPEAT_EXP token, so that it can be recognized.
+I need to include the **cswap** statement new token: in particular the CSWAP token, so that it can be recognized.
 
 ```c
-"repeat_exp"              { return REPEAT_EXP; }
+"cswap"              { return CSWAP; }
 ```
 
-whenever in a program the scanner sees **repeat_exp**, it will return REPEAT_EXP.
-
-***
-
-**parser.h**
-
-TO CONTINUE
-
-I need to associate to the REPEAT_EXP token a semantic value. 
-
-This means that I'm associating to the REPEAT_EXP token two informations:
-* end label
-* startLoop label
-that will always be necessary whenever a repeat_exp statement is inserted in the code.
-
-```c
-typedef struct {
-  t_label *end;
-  t_label *startLoop;
-} t_repeat_expStmt;
-```
+whenever in a program the scanner sees **cswap**, it will return CSWAP.
 
 ***
 
@@ -82,42 +62,25 @@ typedef struct {
 
 In the parser file there will be the majority of the work.
 
-1. union declaration
+1. token declaration
 
-```c
-%union {
-  int integer;
-  char *string;
-  t_regID reg;
-  t_symbol *var;
-  t_listNode *list;
-  t_label *label;
-  t_ifStmt ifStmt;
-  t_whileStmt whileStmt;
-
-  t_repeat_expStmt repeat_expStmt;
-
-}
-```
-
-through this declaration we can use "repeat_expStmt" as an alternative of "t_repeat_expStmt" in the code.
-
-2. token declaration
-
-Since the REPEAT_EXP token has a semantic value, I specify it in an other section:
+I declare the CSWAP token in the specific section:
 
 ```C
-// These are the tokens with a semantic value.
-%token <ifStmt> IF
-%token <whileStmt> WHILE
-%token <label> DO
-%token <string> IDENTIFIER
-%token <integer> NUMBER
+%token EOF_TOK  // End of file.
+%token LPAR RPAR LSQUARE RSQUARE LBRACE RBRACE
+%token COMMA SEMI PLUS MINUS MUL_OP DIV_OP MOD_OP
+%token AND_OP XOR_OP OR_OP NOT_OP
+%token ASSIGN LT GT SHL_OP SHR_OP EQ NOTEQ LTEQ GTEQ
+%token ANDAND OROR
+%token TYPE
+%token RETURN
+%token READ WRITE ELSE
 
-%token <repeat_expStmt> REPEAT_EXP
+%token CSWAP
 ```
 
-3. Insert the REPEAT_EXP statement in the **list of statements** available.
+2. Insert the CSWAP statement in the **list of statements** available.
 
 ```C
 statement
@@ -129,75 +92,60 @@ statement
   | read_statement SEMI
   | write_statement SEMI
 
-  | repeat_exp_statement SEMI
+  | cswap_statement SEMI
 
   | SEMI
 ;
 ```
 
-4. Since the **repeat_exp** is a statement, we need to inserted it from scratch.
+3. Since the **cswap_statement** is indeed a statement, we need to inserted it from scratch.
 
 ```c
-// 24-01-25 exam: repeat exp statement
-repeat_exp_statement
-  : REPEAT_EXP LPAR var_id ASSIGN exp COMMA exp
+// 04-09-2023: cswap statement
+cswap_statement
+  : CSWAP LPAR var_id COMMA exp COMMA exp COMMA var_id RPAR
   {
-    // variable initialization (var = exp1)
-    genStoreRegisterToVariable(program, $3, $5);
+    // label associated to the END of the program
+    t_label *lEnd = createLabel(program);
+
+    // reading vars & storing their values in registers
+    t_regID var1 = genLoadVariable(program, $3);
+    t_regID var2 = genLoadVariable(program, $9);
+
+    // in both cases: var2 = var1
+    genStoreRegisterToVariable(program, $9, var1);
     
-    // define the "end" label associated to REPEAT_EXP token
-    $1.end = createLabel(program);
+    // if var1 != exp1 -> FALSE case (needed operations already performed)
+    genBNE(program, var1, $5, lEnd);
 
-    // if exp2 <= 0, jump to the end of the program
-    genBLE(program, $7, REG_0, $1.end);
-
-    // initializing the counter (coming from exp2)
-    t_regID counter = getNewRegister(program);
-    genADD(program, counter, $7, REG_0);
-
-    // define the "startLoop" label associated to REPEAT_EXP token + assignment
-    $1.startLoop = createLabel(program);
-    assignLabel(program, $1.startLoop);
-
-    // if counter == 0 -> jump to "end" label 
-    genBEQ(program, counter, REG_0, $1.end);
-
-    // update counter value (counter--)
-    genSUBI(program, counter, counter, 1);
-
-  } COMMA exp RPAR {
-
-    // var = exp3
-    genStoreRegisterToVariable(program, $3, $10);
-
-    // jump to startLoop label
-    genJ(program, $1.startLoop);
-
-    // "end" label assignment
-    assignLabel(program, $1.end);
+    // var1 = exp2
+    genStoreRegisterToVariable(program, $3, $7);
+    
+    // here the program ends
+    assignLabel(program, lEnd);
   }
 ;
 ```
 
 ## Visual Representation
 
-![240125-VisualRep](https://github.com/user-attachments/assets/5302c8e7-bdd1-460e-9430-7dd179ccb7ec)
+
 
 ## Testing
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/repeat_exp/repeat_exp.c](#code-example) file
+2) added the [tests/cswap/cswap.c](#code-example) file
 
-3) run the command `./bin/acse ./tests/repeat_exp/repeat_exp.c -o ./tests/repeat_exp/repeat_exp.asm` to translate c code into assembly
+3) run the command `./bin/acse ./tests/cswap/cswap.c -o ./tests/cswap/cswap.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/repeat_exp/repeat_exp.asm -o ./tests/repeat_exp/repeat_exp.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/cswap/cswap.asm -o ./tests/cswap/cswap.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/repeat_exp/repeat_exp.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/cswap/cswap.o` to run the object file
 
 6) see the results
 
-![240125_Result](https://github.com/user-attachments/assets/ae79f2b7-489a-42fb-b62f-05c50bac7e7c)
+
 
 ## NB
 
@@ -207,7 +155,6 @@ repeat_exp_statement
 
 * here's an image to show how the register naming works:
 
-![240125-RegNums](https://github.com/user-attachments/assets/3eb04af7-7be8-4c93-9e72-292391a70c4d)
 
 * labels require first the **creation**
 
@@ -216,14 +163,3 @@ repeat_exp_statement
  then the **assignment**
 
 > `assignLabel(program, LABELNAME)`
-
-* In this case, the "REPEAT_EXP" token has a related struct: whenever we have to access its fields, I can use the dotted notation. 
-
-Why do we need the struct? 
-In order to be able to refers to labels defined in different scopes/blocks! In fact:
-
-  ** end label: in the first block I create it and I assign it in the second one. There are jump instructions that start from one block and land in the other one. 
-
-  ** startLoop: in the first block I create and assign it. There are jump instructions that start from one block and land in the other one.
-
-So that in both cases, I can't solve this issue by using common labels but they must be related to a common element which is the REPEAT_EXP ($1) token.
