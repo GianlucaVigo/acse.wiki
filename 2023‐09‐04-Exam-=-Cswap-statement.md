@@ -139,7 +139,7 @@ cswap_statement
 
 ## Visual Representation
 
-
+![230904-Visual](https://github.com/user-attachments/assets/18388c1b-e2b6-406f-8030-0da92e4d78dd)
 
 ## Testing
 
@@ -165,6 +165,7 @@ cswap_statement
 
 * here's an image to show how the register naming works:
 
+![230904-RegNum](https://github.com/user-attachments/assets/b49a116a-a1c8-4215-95c6-91e4b684b1bf)
 
 * labels require first the **creation**
 
