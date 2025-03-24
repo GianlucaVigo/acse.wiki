@@ -14,6 +14,16 @@ checking if var1 == exp1:
   * FALSE, var1 unmodified and var2 = var1
 ```
 
+**NB**:
+Notice that, we can rewrite the checking in the following way:
+
+```
+var2 = var1
+checking if var1 == exp1:
+  * TRUE, var1 = exp2
+  * FALSE, var1 unmodified (do nothing)
+```
+
 ## Code example
 ```c
 int  a, b;
