@@ -9,6 +9,7 @@ Currently there are available my **personal** solutions to the following Laborat
 * [04/09/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9009%E2%80%9004-Exam-=-Cswap-statement) -> cswap _statement_
 * 30/06/23 -> software emulated division **operator**
 * 06/02/23 -> modified assignment _statement_
+* 20/01/23 -> inbounds **operator**
 
 ## Reorganization
 ### Operator
@@ -16,6 +17,7 @@ Currently there are available my **personal** solutions to the following Laborat
 * [04/07/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-=-Tri-operator) -> tri **operator**
 * [13/02/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9002%E2%80%9013-Exam-=-Pick-operator) -> pick **operator**
 * 30/06/23 -> software emulated division **operator**
+* 20/01/23 -> inbounds **operator**
 
 ### Statement
 * [13/06/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9006%E2%80%9013-Exam-=-if%E2%80%90repeat%E2%80%90until-statement) -> if-repeat-until _statement_
