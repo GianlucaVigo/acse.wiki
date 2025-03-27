@@ -16,23 +16,25 @@ Moreover:
 * left-associative
 
 ## Code example
-`int a;`
+```c
+int a;
 
-`a = 10;`
+a = 10;
 
-`a = (a > 5 ? 5 : 15) + 3;`
+a = (a > 5 ? 5 : 15) + 3;
 
-`write(a==8 ? 1 : 0) // prints 1`
+write(a==8 ? 1 : 0) // prints 1
+```
 
 ## Resolution
 **scanner.l**
 
 I need to include the ternary operator new tokens: in particular the question mark (?) and the colon (:), so that they can be recognized.
 
-`"?"                       { return QUESTION; }`
-
-`":"                       { return COLON; }`
-
+```c
+"?"                       { return QUESTION; }
+":"                       { return COLON; }
+```
 whenever in a program the scanner sees ? or :, it returns QUESTION and COLON respectively.
 
 **parser.y**
@@ -41,84 +43,72 @@ In the parser file there will be the majority of the work.
 
 1. token declaration
 
-`%token QUESTION COLON`
+```c
+%token QUESTION COLON
+```
 
 2. associativity and precedence
 
-**`%left QUESTION COLON`**
+```c
+%left QUESTION COLON
 
-`%left OROR`
-
-`%left ANDAND`
-
-`%left OR_OP`
-
-`%left XOR_OP`
-
-`%left AND_OP`
-
-`%left EQ NOTEQ`
-
-`%left LT GT LTEQ GTEQ`
-
-`%left SHL_OP SHR_OP`
-
-`%left PLUS MINUS`
-
-`%left MUL_OP DIV_OP MOD_OP`
-
-`%right NOT_OP`
+%left OROR
+%left ANDAND
+%left OR_OP
+%left XOR_OP
+%left AND_OP
+%left EQ NOTEQ
+%left LT GT LTEQ GTEQ
+%left SHL_OP SHR_OP
+%left PLUS MINUS
+%left MUL_OP DIV_OP MOD_OP
+%right NOT_OP
+```
 
 where 'left' is indicating the associativity and the 'rank/position' instead the precedence: so the lowest (going top-down: from lowest to highest).
 
 3. Since the ternary operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
 
-`exp`
+```c
+exp
+  : NUMBER
+.
+.
+  | exp QUESTION exp COLON exp
+  {
+    //the operator value that will be returned must be stored always in the $$ register
+    $$ = getNewRegister(program);
 
-`: NUMBER`
+    //labels creation:
+    //one for the ELSE part
+    t_label *Else = createLabel(program);  
+    //one for the END of the program
+    t_label *End = createLabel(program);
 
-`...`
+    //check the value of the first exp: 0(false) -jump-> Else label, 1(true) -> next instr.
 
-`| exp QUESTION exp COLON exp` _//the structure of the ternary operator_
+    //$1 register holds the exp1 value
+    //REG_0 is a special register containing 0 (zero)
+    genBEQ(program, $1, REG_0, Else);
 
-`{`
+    //TRUE case: exp2 will be returned
+    //$3 register holds the exp2 value
+    genADDI(program, $$, $3, 0);
 
-`$$ = getNewRegister(program);` _//the operator value that will be returned must be stored always in the $$ register_
+    //the value in $$ is the correct one so I can jump at the end of the program
+    genJ(program, End);
 
-_//label creation:_
+    //FALSE case (after the :)
+    assignLabel(program, Else);
 
-`t_label *Else = createLabel(program);` _//one for the ELSE part_
+    //$5 register holds the exp3 value
+    //exp3 will be returned
+    genADDI(program, $$, $5, 0); 
 
-` t_label *End = createLabel(program);` _//one for the END of the program_
-
-_//check the value of the first exp: 0(false) -jump-> Else label, 1(true) -> next instr._
-
-_//$1 register holds the exp1 value_
-
-_//REG_0 is a special register containing 0 (zero)_
-
-`genBEQ(program, $1, REG_0, Else);`
-
-_//TRUE case: exp2 will be returned_
-
-_//$3 register holds the exp2 value_
-
-`genADDI(program, $$, $3, 0);`
-
-`genJ(program, End);` _//the value in $$ is the correct one so I can jump at the end of the program_
-
-_//FALSE case (after the :)_
-
-`assignLabel(program, Else);`
-
-_//$5 register holds the exp3 value_
-
-`genADDI(program, $$, $5, 0);` _//exp3 will be returned_
-
-`assignLabel(program, End);` _//end of the program_
-
-`}`
-
+    //end of the program
+    assignLabel(program, End);
+  }
+```
 ## Visual Representation
 
 ![250117_Visual](https://github.com/user-attachments/assets/529ec671-81ea-42b3-84d8-35ef6f834760)
@@ -146,7 +136,9 @@ _//$5 register holds the exp3 value_
 > `$$ = $5 + REG_0 (or 0)`
 
 * here's an image to show how the register naming works:
+
 ![250117_RegisterNumbering](https://github.com/user-attachments/assets/b7d5a744-00fa-4c9f-9e5e-d67c88c7b315)
+
 * labels require first the **creation**
 
 > `LABELNAME = createLabel(program)`
