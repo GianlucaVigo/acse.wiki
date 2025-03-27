@@ -127,7 +127,7 @@ exp
 
 ## Visual Representation
 
-
+![230630-Visual](https://github.com/user-attachments/assets/6e5ce449-c25b-453f-813d-32a16234a1b4)
 
 ## Testing
 
@@ -153,7 +153,7 @@ exp
 
 * here's an image to show how the register naming works:
 
-
+![230630-RegNum](https://github.com/user-attachments/assets/b66545e6-fcc7-400a-b173-6cb0e55c9788)
 
 * labels require first the **creation**
 
