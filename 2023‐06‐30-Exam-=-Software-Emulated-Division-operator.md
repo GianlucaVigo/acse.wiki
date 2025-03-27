@@ -143,7 +143,7 @@ exp
 
 6) see the results
 
-
+![230630_Result](https://github.com/user-attachments/assets/59d939fc-46e7-41d9-a7a7-8897baba8d18)
 
 ## NB
 
