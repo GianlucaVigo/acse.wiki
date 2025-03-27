@@ -133,17 +133,17 @@ exp
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/softdiv/softdiv.c]() file
+2) added the [tests/softdiv/softdiv.c](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9006%E2%80%9030-Exam-=-Software-Emulated-Division-operator#code-example) file
 
 3) run the command `./bin/acse ./tests/softdiv/softdiv.c -o ./tests/softdiv/softdiv.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/tri/tri.asm -o ./tests/tri/tri.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/softdiv/softdiv.asm -o ./tests/softdiv/softdiv.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/tri/tri.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/softdiv/softdiv.o` to run the object file
 
 6) see the results
 
-![240704_Result](https://github.com/user-attachments/assets/58bd2502-7e6a-4091-b7c4-ab568dc60dd7)
+
 
 ## NB
 
@@ -153,7 +153,7 @@ exp
 
 * here's an image to show how the register naming works:
 
-![IMG_0017](https://github.com/user-attachments/assets/4a87a595-a5f6-4d2d-ab7a-a9b8749de21d)
+
 
 * labels require first the **creation**
 
