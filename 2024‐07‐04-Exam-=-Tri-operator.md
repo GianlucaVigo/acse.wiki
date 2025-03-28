@@ -26,22 +26,23 @@ Moreover:
 > T(n <= 0) = 0
 
 ## Code example
-`int i = 0;`
+```c
+int i = 0;
 
-`while (i < 10) {`
-
-> `write(tri(i + 1)); // print T_1, T_2, ..., T_10` 
-
-> `i = i + 1;`
-
-`}`
+while (i < 10) {
+  write(tri(i + 1)); // print T_1, T_2, ..., T_10
+  i = i + 1;
+}
+```
 
 ## Resolution
 **scanner.l**
 
 I need to include the **tri** operator new token: in particular the tri token, so that it can be recognized.
 
-`"tri"                       { return TRI_OP; }`
+```c
+"tri"                       { return TRI_OP; }
+```
 
 whenever in a program the scanner sees **tri**, it returns TRI_OP.
 
@@ -51,49 +52,46 @@ In the parser file there will be the majority of the work.
 
 1. token declaration
 
-`%token TRI_OP`
+```c
+%token TRI_OP
+```
 
 2. Since the TRI operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
 
-`exp`
+```c
+exp
+  : NUMBER
+.
+.
+  | TRI_OP LPAR exp RPAR
+  {
+    // the operator value that will be returned must be stored always in the $$ register
+    $$ = getNewRegister(program); 
 
-`: NUMBER`
+    // initialize the result to return to zero
+    genADDI(program, $$, REG_0, 0); 
 
-`...`
+    // label pointing to the end of the operator program
+    t_label *l_End = createLabel(program); 
 
-`| TRI_OP LPAR exp RPAR` _//the structure of the tri operator_
+    // jump to the l_End label, if exp <= zero
+    genBLE(program, $3, REG_0, l_End);
 
-`{`
+    // new temporary register
+    t_regID tmp = getNewRegister(program);
 
-`$$ = getNewRegister(program);` _//the operator value that will be returned must be stored always in the $$ register_
+    //n = exp, tmp = n + 1
+    genADDI(program, tmp, $3, 1);
 
-`genADDI(program, $$, REG_0, 0);` _//initialize the result to return to zero_
+    //Tn = n*(n+1)
+    genMUL(program, $$, $3, tmp);
 
-`t_label *l_End = createLabel(program);` _//label pointing to the end of the operator program_
+    //Tn = [n*(n+1)]/2
+    genDIVI(program, $$, $$, 2);
 
-_//jump to the l_End label, if exp <= zero_
-
-`genBLE(program, $3, REG_0, l_End);`
-
-_//new temporary register_
-
-`t_regID tmp = getNewRegister(program);`
-
-_//n = exp, tmp = n + 1_
-
-`genADDI(program, tmp, $3, 1);`
-
-_//Tn = n*(n+1)_
-
-`genMUL(program, $$, $3, tmp);`
-
-_//Tn = [n*(n+1)]/2_
-
-`genDIVI(program, $$, $$, 2);`
-
-`assignLabel(program, l_End);` _//end of the operator_
-
-`}`
+    //end of the operator
+    assignLabel(program, l_End);
+}
 
 ## Visual Representation
 
