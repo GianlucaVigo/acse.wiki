@@ -7,30 +7,29 @@ The **if-repeat-until** statement has the following syntax:
 > **if_repeat** (_exp1_) _block_ **until** (_exp2_);
 
 The **if-repeat-until** statement is a loop controlled by the two expressions _exp1_ and _exp2_:
-> _exp1_: evaluated once before the loop 
->> -> if it's FALSE (equal to zero)
->>> the loop is NOT executed
+- _exp1_: evaluated once before the loop 
+  - if it's FALSE (equal to zero)
+    - the loop is NOT executed
 
->> -> if it's TRUE (different than zero)
->>> the _block_ is executed in a loop which stops when _exp2_ is evaluated to TRUE
+  - if it's TRUE (different than zero)
+    - the _block_ is executed in a loop which stops when _exp2_ is evaluated to TRUE
 
 NB:
 * _exp1_ is evaluated only ONCE
 
 ## Code example
-`int i;`
+```c
+int i;
 
-`read(i)`
+read(i)
 
-`if_repeat (i < 3) {` 
+if_repeat (i < 3) {
+  write(i);
+  i = i + 1;
+} until (i == 6);
 
-`  write(i);`
-
-`  i = i + 1;`
-
-`} until (i == 6);`
-
-`write(99);`
+write(99);
+```
 
 ***
 
@@ -50,9 +49,10 @@ The loop stops when i reaches 6, and then the program reaches the "write(99);" l
 
 I need to include the **if-repeat-until** statement new tokens: in particular the IF_REPEAT and UNTIL tokens, so that they can be recognized.
 
-`"if_repeat"                   { return IF_REPEAT; }`
-
-`"until"                       { return UNTIL; }`
+```c
+"if_repeat"                   { return IF_REPEAT; }
+"until"                       { return UNTIL; }
+```
 
 whenever in a program the scanner sees **if_repeat** and **until**, it returns respectively IF_REPEAT and UNTIL.
 
@@ -67,13 +67,12 @@ This means that I'm associating to the IF_REPEAT token two informations:
 * loop label
 that will always be necessary whenever a if-repeat-until statement is inserted in the code.
 
-`typedef struct {`
-
-`  t_label *exit;`
-
-`  t_label *loop;`
-
-`} t_ifRepeatStmt;`
+```c
+typedef struct {
+  t_label *exit;
+  t_label *loop;
+} t_ifRepeatStmt;
+```
 
 ***
 
@@ -83,111 +82,90 @@ In the parser file there will be the majority of the work.
 
 1. union declaration
 
-`%union {`
+```c
+%union {
 
-`  int integer;`
+  int integer;
+  char *string;
+  t_regID reg;
+  t_symbol *var;
+  t_listNode *list;
+  t_label *label;
+  t_ifStmt ifStmt;
+  t_whileStmt whileStmt;
 
-`  char *string;`
-
-`  t_regID reg;`
-
-`  t_symbol *var;`
-
-`  t_listNode *list;`
-
-`  t_label *label;`
-
-`  t_ifStmt ifStmt;`
-
-`  t_whileStmt whileStmt;`
-
-**`  t_ifRepeatStmt ifRepeatStmt;`**
-
-`}`
+  t_ifRepeatStmt ifRepeatStmt;
+}
+```
 
 through this declaration we can use "ifRepeatStmt" as an alternative of "t_ifRepeatStmt" in the code.
 
 2. token declaration
 
-`%token UNTIL`
+```c
+%token UNTIL
+```
 
 since the IF_REPEAT token has a semantic value, I specify it in an other section:
 
-`%token <ifStmt> IF`
+```c
+%token <ifStmt> IF
+%token <whileStmt> WHILE
+%token <label> DO
+%token <string> IDENTIFIER
+%token <integer> NUMBER
 
-`%token <whileStmt> WHILE`
-
-`%token <label> DO`
-
-`%token <string> IDENTIFIER`
-
-`%token <integer> NUMBER`
-
-**`%token <ifRepeatStmt> IF_REPEAT`**
+%token <ifRepeatStmt> IF_REPEAT
+```
 
 3. Insert the if-repeat-until statement in the **list of statements** available.
 
-`statement`
+```c
+statement
+  : assign_statement SEMI
+  | if_statement
+  | while_statement
+  | do_while_statement SEMI
+  | return_statement SEMI
+  | read_statement SEMI
+  | write_statement SEMI
 
-`  : assign_statement SEMI`
+  | if_repeat_statement SEMI
 
-`  | if_statement`
-
-`  | while_statement`
-
-`  | do_while_statement SEMI`
-
-`  | return_statement SEMI`
-
-`  | read_statement SEMI`
-
-`  | write_statement SEMI`
-
-**`  | if_repeat_statement SEMI`**
-
-`  | SEMI`
-
-`;`
+  | SEMI
+;
+```
 
 4. Since the if-repeat-until is a statement we need to inserted it from scratch.
 
-`if_repeat_statement`
+```c
+if_repeat_statement
+  : IF_REPEAT LPAR exp RPAR {
 
-`  : IF_REPEAT LPAR exp RPAR { `
+    // creation of the two labels
+    // - one for the end of the program
+    $1.exit = createLabel(program);
 
-// creation of the two labels
-
-// - one for the end of the program
-
-`    $1.exit = createLabel(program);`
-
-// - one for indicating the starting point of the loop
-
-`    $1.loop = createLabel(program);`
+    // - one for indicating the starting point of the loop
+    $1.loop = createLabel(program);
     
-// if exp1 (stored in ) is FALSE (= 0) the loop is NOT executed so -jump-> to end of the program
-
-// if exp1 is TRUE -> execute loops (go to next instruction)
-
-`    genBEQ(program, $3, REG_0, $1.exit);`
+    // if exp1 (stored in ) is FALSE (= 0) the loop is NOT executed so -jump-> to end of the program
+    // if exp1 is TRUE -> execute loops (go to next instruction)
+    genBEQ(program, $3, REG_0, $1.exit);
     
-// starting point of each loop
+    // starting point of each loop
+    assignLabel(program, $1.loop);
 
-`    assignLabel(program, $1.loop);`
-
-`  } code_block UNTIL LPAR exp RPAR {`
+  } code_block UNTIL LPAR exp RPAR {
     
-// executes the loop while exp2 is FALSE -jump-> loop label, when expr2 is TRUE the loop stops
-
-`    genBEQ(program, $9, REG_0, .loop);`
+    // executes the loop while exp2 is FALSE -jump-> loop label, when expr2 is TRUE the loop stops
+    genBEQ(program, $9, REG_0, $1.loop);
     
-// end of the statement
-
-`    assignLabel(program, $1.exit);`
-
-`  }`
-
-`;`
+    // end of the statement
+    assignLabel(program, $1.exit);
+  }
+;
+```
 
 ## Visual Representation
 
