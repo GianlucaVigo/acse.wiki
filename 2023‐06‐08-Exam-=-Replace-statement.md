@@ -189,7 +189,7 @@ to add
 
 6) see the results
 
-to add
+![Screenshot from 2025-04-02 16-16-47](https://github.com/user-attachments/assets/e59ea611-87bb-467a-a51c-8cf88ce42329)
 
 ## NB
 
