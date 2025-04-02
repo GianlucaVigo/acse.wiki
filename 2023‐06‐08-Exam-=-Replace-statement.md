@@ -208,3 +208,43 @@ replace_statement
  then the **assignment**
 
 > `assignLabel(program, LABELNAME)`
+
+* scalar/array variable **DECLARATION** works in the following way:
+
+![immagine](https://github.com/user-attachments/assets/cc37a867-aaac-4959-bf74-4c1ea86b9e13)
+
+so that it is of type **t_symbol**.
+
+whenever in the program there's a _var_id_, we retrieve a pointer to a **t_symbol** element
+
+![immagine](https://github.com/user-attachments/assets/9f0cca19-38b7-4213-84d6-21762df82156)
+
+... as in this situation ...
+
+![image](https://github.com/user-attachments/assets/91eb3f3d-61e7-4c29-b45e-558616e37650)
+
+ ... so that $3 (IDENTIFIER of a scalar/array variable) will be of type **t_symbol*** (pointer to t_symbol element) which has the following struct:
+
+![immagine](https://github.com/user-attachments/assets/25fec4f9-2ea3-48e8-91f1-ad20358554d5)
+
+because of this, I can use the `isArray()` function, which is characterized by this syntax:
+
+![immagine](https://github.com/user-attachments/assets/e2a75ba8-41d1-49ec-8bc7-60c244850f4f)
+
+![image](https://github.com/user-attachments/assets/a7e61627-0828-4516-9b9c-108921574f29)
+
+Moreover, I can access to all the t_symbol fields through the dereference operator (->)
+
+![immagine](https://github.com/user-attachments/assets/d4d9092d-1782-4edd-a6a1-c241896326b2)
+
+* when we're dealing with arrays, always refer to the following functions:
+
+> * ARRAY (reference + index) -> REGISTER
+
+> ![immagine](https://github.com/user-attachments/assets/77c8d7ca-f528-4d15-a5ab-00929c84d15d)
+
+> * REGISTER/CONSTANT -> ARRAY (reference + index)
+
+> ![immagine](https://github.com/user-attachments/assets/443c8ba9-8cb5-41fa-9f84-b5bd571d97e2)
+
+these enable the data motion between arrays and registers.
