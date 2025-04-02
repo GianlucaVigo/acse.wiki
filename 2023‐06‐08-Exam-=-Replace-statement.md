@@ -173,7 +173,7 @@ replace_statement
 
 ## Visual Representation
 
-to add
+![230608-Visual](https://github.com/user-attachments/assets/cec61bbc-29d5-4529-92f4-28548f157674)
 
 ## Testing
 
@@ -199,7 +199,7 @@ to add
 
 * here's an image to show how the register naming works:
 
-to add
+![230608-RegNum](https://github.com/user-attachments/assets/591ac9b0-b7b3-4869-9819-265d73c80b69)
 
 * labels require first the **creation**
 
