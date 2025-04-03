@@ -275,24 +275,30 @@ multassignERR.c -> **incorrect** execution
 **CASE 1: MORE VARS THAN EXPRS**
 
 Code:
+
 ![230206_Case1_ccode](https://github.com/user-attachments/assets/b4b41558-ba47-4d26-924b-f5a07fb4145b)
 
 Result:
+
 ![230206_Case1_Result](https://github.com/user-attachments/assets/ebad9128-35a6-42ef-a3a4-b28cf21edfe0)
 
 
 **CASE 2: MORE EXPRS THAN VARS**
 
 Code:
+
 ![230206_Case2_ccode](https://github.com/user-attachments/assets/b453c10d-8fc3-4781-965d-2ebaf04a6c03)
 
 Result:
+
 ![230206_Case2_Result](https://github.com/user-attachments/assets/d5f4b802-f890-4e76-8c3d-b4ae08df06d0)
 
 CASE 3: ARRAY
 
 Code:
+
 ![230206_Case3_ccode](https://github.com/user-attachments/assets/d34bb3bc-bb5c-46e6-840c-19d3450efde1)
 
 Result:
+
 ![230206_Case3_Result](https://github.com/user-attachments/assets/b90eecf1-3c49-4b16-b19f-85970020291a)
