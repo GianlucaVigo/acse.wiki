@@ -13,7 +13,7 @@ NB:
 
 ## Code example
 
-Correct execution
+Correct execution (**multassign.c**)
 
 ```c
 int d, a, b, c, e, f, g;
@@ -36,7 +36,7 @@ write(g); // 943
 ```
 ---
 
-Execution with errors:
+Execution with errors (**multassignERR.c**):
 
 ```c
 // More vars than exprs
@@ -85,7 +85,6 @@ In the _scanner.l_ file, I don't need to add new tokens since the '= (ASSIGN)' i
 
 ***
 
-
 **parser.y**
 
 In the parser file there will be the majority of the work.
@@ -118,7 +117,55 @@ assign_statement
     genStoreRegisterToArrayElement(program, $1, $3, $6);
   }
 ;
+```
 
+The multiple assignment statement requires a variable list, an assign (=) token and an expression list.
+
+When the code in the { } is executed, the multiple assignment should have been already performed: so I check the ERROR CASE nr 1 (MORE VARS THAN EXPRS) by leveraging on the `listLenght(list)` function presented below.
+
+![immagine](https://github.com/user-attachments/assets/3957aae9-e1f9-4cf4-9906-82f58bd98495)
+
+If the lenght is **greater than zero**, it means that there are some left variables in the list not assigned yet and this shouldn't happen.
+
+---
+
+```c
+var_list
+  : var_list COMMA single_var
+  | single_var
+;
+
+single_var
+  : var_id {
+
+    // if an array -> error
+    if (isArray($1)){
+      yyerror("Can't have an array on the left hand part of a multiple assignment");
+      YYERROR;
+    }
+
+    varListNode = listInsert(varListNode, $1, -1);
+  }
+;
+```
+
+The variable list is a list of comma-separated variables (MULTIPLE ASSIGNMENT) or even a single one (SINGLE ASSIGNMENT).
+
+The _single\_var_ token is referring to a variable that shouldn't be an array, so I check for ERROR CASE nr 3 (ARRAY) by using the `isArray()` function shown below.
+
+![immagine](https://github.com/user-attachments/assets/9cbef984-87d7-44a5-9422-a9c52729cceb)
+
+If the check is passed, I append (`pos = -1` at the end of the list) in the varListNode list the scalar variable by means of the `listInsert(list, data, pos)` list method below reported.
+
+![immagine](https://github.com/user-attachments/assets/5f6ce65c-c854-416e-9085-4569ba28f744)
+
+**NB**: the variable is passed _BY REFERENCE_ and the pointer is of type _VOID_ (this means that when we'll need to use it again, we have first to cast it to its original type which is **t_symbol** as shown below).
+
+![immagine](https://github.com/user-attachments/assets/8bc04f33-bc10-4e9c-be3e-533eec61884a)
+
+---
+
+```c
 exp_list
   : exp_list COMMA single_exp
   | single_exp
@@ -154,36 +201,46 @@ single_exp
     printf("exp END\n");
   }
 ;
-
-var_list
-  : var_list COMMA single_var
-  | single_var
-;
-
-single_var
-  : var_id {
-
-    // if an array -> error
-    if (isArray($1)){
-      yyerror("Can't have an array on the left hand part of a multiple assignment");
-      YYERROR;
-    }
-
-    varListNode = listInsert(varListNode, $1, -1);
-  }
-;
 ```
 
+The expression list is a list of comma-separated expressions (MULTIPLE ASSIGNMENT) or even a single one (SINGLE ASSIGNMENT).
 
-## Visual Representation
+The _single\_exp_ token is referring to an expression.
 
-to add
+First I check the ERROR CASE nr 2 (MORE EXPRS THAN VARS) by checking the length of the variable list by using the `listLength(list)` function, presented below.
+
+![immagine](https://github.com/user-attachments/assets/05b1fd92-0abd-47f0-8897-69e5ca3a8a92)
+
+If the lenght is **equal to zero**, it means that there are no more variables to be assigned with a value: so I have more expressions than variables.
+
+There's some debug code that con be usefull for a better explanation.
+
+Through the `t_symbol *var_to_assign = ((t_symbol *)varListNode->data);` instruction, I'm considering the head node **data** portion of the variable list and I'm casting it to be of type _t_symbol_ so now `var_to_assign` can be treated as a variable.
+
+Through the `genStoreRegisterToVariable(program, var_to_assign, $1);` instruction, I'm actually assigning the current `single_exp` to `var_to_assign`.
+
+When the assignment is completed... through the `varListNode = listRemoveNode(varListNode, varListNode);` I delete the head node of the var list (our `var_to_assign` seen so far!)
+
+![immagine](https://github.com/user-attachments/assets/98860773-979c-4166-bf3e-39922df16f94)
+
+Consider the t_symbol struct:
+
+![immagine](https://github.com/user-attachments/assets/9dcc1c0f-9a94-48d6-b003-c151af2592b0)
+
+
+## General Idea
+
+I can implement the multiple assignment in the following way:
+
+- I keep **only one** list which is storing the variables by appending them.
+- the expressions are organized sintactically in a list and are managed immediately and singularly (**so there's no need of storing also the expressions**)
+- the actual expression is assigned to the head/first variable in the list then I remove the head of the variable list. I iterate this procedure until a correct or erroneous outcome.
 
 ## Testing
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/multassign/multassign.c](#code-example) and [tests/multassign/multassignERR.c](#code-example)file
+2) added the [tests/multassign/multassign.c](#code-example) and [tests/multassign/multassignERR.c](#code-example) file
 
 3) run the command `./bin/acse ./tests/multassign/multassign.c -o ./tests/multassign/multassign.asm` to translate c code into assembly
 
@@ -194,61 +251,3 @@ to add
 6) see the results
 
 to add
-
-## NB
-
-* there's no explicit method that gives the possibility to store a value of a register into an other one, so that's why when we need to store in the result register ($$) the value contained in, for instance, register 5 ($5), we perform an ADDI/ADD operation in which one addend is 0/REG_0 and the second one $5.
-
-> `$$ = $5 + REG_0 (or 0)`
-
-* here's an image to show how the register naming works:
-
-![230608-RegNum](https://github.com/user-attachments/assets/591ac9b0-b7b3-4869-9819-265d73c80b69)
-
-* labels require first the **creation**
-
-> `LABELNAME = createLabel(program)`
-
- then the **assignment**
-
-> `assignLabel(program, LABELNAME)`
-
-* scalar/array variable **DECLARATION** works in the following way:
-
-![immagine](https://github.com/user-attachments/assets/cc37a867-aaac-4959-bf74-4c1ea86b9e13)
-
-so that it is of type **t_symbol**.
-
-whenever in the program there's a _var_id_, we retrieve a pointer to a **t_symbol** element
-
-![immagine](https://github.com/user-attachments/assets/9f0cca19-38b7-4213-84d6-21762df82156)
-
-... as in this situation ...
-
-![image](https://github.com/user-attachments/assets/91eb3f3d-61e7-4c29-b45e-558616e37650)
-
- ... so that $3 (IDENTIFIER of a scalar/array variable) will be of type **t_symbol*** (pointer to t_symbol element) which has the following struct:
-
-![immagine](https://github.com/user-attachments/assets/25fec4f9-2ea3-48e8-91f1-ad20358554d5)
-
-because of this, I can use the `isArray()` function, which is characterized by this syntax:
-
-![immagine](https://github.com/user-attachments/assets/e2a75ba8-41d1-49ec-8bc7-60c244850f4f)
-
-![image](https://github.com/user-attachments/assets/a7e61627-0828-4516-9b9c-108921574f29)
-
-Moreover, I can access to all the t_symbol fields through the dereference operator (->)
-
-![immagine](https://github.com/user-attachments/assets/d4d9092d-1782-4edd-a6a1-c241896326b2)
-
-* when we're dealing with arrays, always refer to the following functions:
-
-> * ARRAY (reference + index) -> REGISTER
-
-> ![immagine](https://github.com/user-attachments/assets/77c8d7ca-f528-4d15-a5ab-00929c84d15d)
-
-> * REGISTER/CONSTANT -> ARRAY (reference + index)
-
-> ![immagine](https://github.com/user-attachments/assets/443c8ba9-8cb5-41fa-9f84-b5bd571d97e2)
-
-these enable the data motion between arrays and registers.
