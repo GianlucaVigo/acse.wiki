@@ -236,18 +236,48 @@ Consider the t_symbol struct:
 
 ## Visual Representation
 
+to be added
+
 ## Testing
+
+multassign.c -> **correct** execution
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/multassign/multassign.c](#code-example) and [tests/multassign/multassignERR.c](#code-example) file
+2) added the [tests/multassign/multassign.c](#code-example) (#code-example) file
 
 3) run the command `./bin/acse ./tests/multassign/multassign.c -o ./tests/multassign/multassign.asm` to translate c code into assembly
+
+to add
 
 4) run the command `./bin/asrv32im ./tests/multassign/multassign.asm -o ./tests/multassign/multassign.o` to translate assembly file into an object one
 
 5) run the command `./bin/simrv32im ./tests/multassign/multassign.o` to run the object file
 
 6) see the results
+
+to add
+
+
+
+multassignERR.c -> **incorrect** execution
+
+1) run the command `make all` in order to let the compiler be aware about the new features/modifications
+
+2) added the [tests/multassign/multassignERR.c](#code-example) file
+
+3) run the command `./bin/acse ./tests/multassign/multassignERR.c -o ./tests/multassign/multassignERR.asm` to translate c code into assembly
+
+4) see the results
+
+CASE 1: MORE VARS THAN EXPRS
+
+to add
+
+CASE 2: MORE EXPRS THAN VARS
+
+to add
+
+CASE 3: ARRAY
 
 to add
