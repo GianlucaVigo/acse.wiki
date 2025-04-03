@@ -248,7 +248,10 @@ multassign.c -> **correct** execution
 
 3) run the command `./bin/acse ./tests/multassign/multassign.c -o ./tests/multassign/multassign.asm` to translate c code into assembly
 
-to add
+![230206_Correct_asm1](https://github.com/user-attachments/assets/19e9de89-b0ce-4e99-9e00-ed5fca259535)
+![230206_Correct_asm2](https://github.com/user-attachments/assets/f969f172-a76c-47cf-8366-2bd8a520a269)
+![230206_Correct_asm3](https://github.com/user-attachments/assets/990999e0-9fa8-4e5c-a8b0-614402430f43)
+
 
 4) run the command `./bin/asrv32im ./tests/multassign/multassign.asm -o ./tests/multassign/multassign.o` to translate assembly file into an object one
 
@@ -256,8 +259,7 @@ to add
 
 6) see the results
 
-to add
-
+![230206_Correct_Result](https://github.com/user-attachments/assets/0bd993b9-9595-4bfd-bafd-39420e728434)
 
 
 multassignERR.c -> **incorrect** execution
@@ -270,14 +272,27 @@ multassignERR.c -> **incorrect** execution
 
 4) see the results
 
-CASE 1: MORE VARS THAN EXPRS
+**CASE 1: MORE VARS THAN EXPRS**
 
-to add
+Code:
+![230206_Case1_ccode](https://github.com/user-attachments/assets/b4b41558-ba47-4d26-924b-f5a07fb4145b)
 
-CASE 2: MORE EXPRS THAN VARS
+Result:
+![230206_Case1_Result](https://github.com/user-attachments/assets/ebad9128-35a6-42ef-a3a4-b28cf21edfe0)
 
-to add
+
+**CASE 2: MORE EXPRS THAN VARS**
+
+Code:
+![230206_Case2_ccode](https://github.com/user-attachments/assets/b453c10d-8fc3-4781-965d-2ebaf04a6c03)
+
+Result:
+![230206_Case2_Result](https://github.com/user-attachments/assets/d5f4b802-f890-4e76-8c3d-b4ae08df06d0)
 
 CASE 3: ARRAY
 
-to add
+Code:
+![230206_Case3_ccode](https://github.com/user-attachments/assets/d34bb3bc-bb5c-46e6-840c-19d3450efde1)
+
+Result:
+![230206_Case3_Result](https://github.com/user-attachments/assets/b90eecf1-3c49-4b16-b19f-85970020291a)
