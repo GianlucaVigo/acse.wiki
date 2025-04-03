@@ -75,12 +75,19 @@ where:
 3) ARRAY case -> syntax error!
 
 
+## General Idea
+
+I can implement the multiple assignment in the following way:
+
+- I keep **only one** list which is storing the variables by appending them.
+- the expressions are organized sintactically in a list and are managed immediately and singularly (**so there's no need of storing also the expressions**)
+- the actual expression is assigned to the head/first variable in the list then I remove the head of the variable list. I iterate this procedure until a correct or erroneous outcome.
+
 
 ## Resolution
 **scanner.l**
 
 In the _scanner.l_ file, I don't need to add new tokens since the '= (ASSIGN)' is already defined.
-
 
 
 ***
@@ -227,14 +234,7 @@ Consider the t_symbol struct:
 
 ![immagine](https://github.com/user-attachments/assets/9dcc1c0f-9a94-48d6-b003-c151af2592b0)
 
-
-## General Idea
-
-I can implement the multiple assignment in the following way:
-
-- I keep **only one** list which is storing the variables by appending them.
-- the expressions are organized sintactically in a list and are managed immediately and singularly (**so there's no need of storing also the expressions**)
-- the actual expression is assigned to the head/first variable in the list then I remove the head of the variable list. I iterate this procedure until a correct or erroneous outcome.
+## Visual Representation
 
 ## Testing
 
