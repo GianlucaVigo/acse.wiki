@@ -177,23 +177,23 @@ single_var
 
 ## Visual Representation
 
-![230608-Visual](https://github.com/user-attachments/assets/cec61bbc-29d5-4529-92f4-28548f157674)
+to add
 
 ## Testing
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/replace/replace.c](#code-example) file
+2) added the [tests/multassign/multassign.c](#code-example) and [tests/multassign/multassignERR.c](#code-example)file
 
-3) run the command `./bin/acse ./tests/replace/replace.c -o ./tests/replace/replace.asm` to translate c code into assembly
+3) run the command `./bin/acse ./tests/multassign/multassign.c -o ./tests/multassign/multassign.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/replace/replace.asm -o ./tests/replace/replace.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/multassign/multassign.asm -o ./tests/multassign/multassign.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/replace/replace.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/multassign/multassign.o` to run the object file
 
 6) see the results
 
-![Screenshot from 2025-04-02 16-16-47](https://github.com/user-attachments/assets/e59ea611-87bb-467a-a51c-8cf88ce42329)
+to add
 
 ## NB
 
