@@ -234,9 +234,6 @@ Consider the t_symbol struct:
 
 ![immagine](https://github.com/user-attachments/assets/9dcc1c0f-9a94-48d6-b003-c151af2592b0)
 
-## Visual Representation
-
-to be added
 
 ## Testing
 
