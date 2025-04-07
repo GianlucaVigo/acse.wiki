@@ -5,14 +5,14 @@ This [exam](https://github.com/GianlucaVigo/acse/tree/23-01-20) is requesting th
 The inbounds operator checks if an array element exists or not before performing an assignment: so it basically verifies if the index, of the specified array, is within bounds. Its syntax is the below one:
 
 >  **inbounds(_destination_ = _source_)**
-
+---
 If:
 * the LEFT-hand side is **not** a scalar variable
 * the RIGHT-hand side is **not** an array element
 
 Then:
 * THE COMPILATION WILL FAIL
-
+---
 If:
 * the inbounds condition is satisfied
 
@@ -23,7 +23,7 @@ Then:
 Otherwise:
 * no copy is performed
 * returns 0
-
+---
 ## Code example
 ```c
 int v, i, a[5];
