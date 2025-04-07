@@ -10,7 +10,7 @@ Currently there are available my **personal** solutions to the following Laborat
 * [30/06/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9006%E2%80%9030-Exam-=-Software-Emulated-Division-operator) -> software emulated division **operator**
 * [08/06/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9006%E2%80%9008-Exam-=-Replace-statement) -> replace _statement_ {**@arrays**}
 * [06/02/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9002%E2%80%9006-Exam-=-Modified-Assignment-statement) -> modified assignment _statement_ {**@globalVars @arrays @lists @vars**}
-* 20/01/23 -> inbounds **operator**
+* [20/01/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9001%E2%80%9020-Exam-=-Inbounds-operator) -> inbounds **operator** {**@arrays @vars**}
 * 05/09/22 -> randomize _statement_/random **operator**
 
 ## Reorganization
@@ -19,7 +19,7 @@ Currently there are available my **personal** solutions to the following Laborat
 * [04/07/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9007%E2%80%9004-Exam-=-Tri-operator) -> tri **operator**
 * [13/02/24](https://github.com/GianlucaVigo/acse/wiki/2024%E2%80%9002%E2%80%9013-Exam-=-Pick-operator) -> pick **operator** {**@arrays**}
 * [30/06/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9006%E2%80%9030-Exam-=-Software-Emulated-Division-operator) -> software emulated division **operator**
-* 20/01/23 -> inbounds **operator**
+* [20/01/23](https://github.com/GianlucaVigo/acse/wiki/2023%E2%80%9001%E2%80%9020-Exam-=-Inbounds-operator) -> inbounds **operator** {**@arrays @vars**}
 * 05/09/22 -> randomize _statement_/random **operator**
 
 ### Statement
