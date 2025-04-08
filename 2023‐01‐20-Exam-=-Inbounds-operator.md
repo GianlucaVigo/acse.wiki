@@ -137,7 +137,7 @@ exp
 
 6) see the results
 
-to add
+![230120_Result](https://github.com/user-attachments/assets/ef53dd43-0ca9-420f-b56e-d26d755df5d6)
 
 ## NB
 
