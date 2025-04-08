@@ -53,105 +53,91 @@ while(inbounds(v = a[i])) {      // the loop writes 9, 4, 7
 ## Resolution
 **scanner.l**
 
-I need to include the ternary operator new tokens: in particular the question mark (?) and the colon (:), so that they can be recognized.
+I need to include the inbounds operator new token INBOUNDS, so that it can be recognized. 
+
+Notice that the = token is already declared because of the assignment operation.
 
 ```c
-"?"                       { return QUESTION; }
-":"                       { return COLON; }
+"inbounds"                       { return INBOUNDS; }
 ```
-whenever in a program the scanner sees ? or :, it returns QUESTION and COLON respectively.
+whenever in a program the scanner sees "inbounds", it returns INBOUNDS.
 
 **parser.y**
 
 In the parser file there will be the majority of the work.
 
-1. token declaration
+1) token declaration
 
 ```c
-%token QUESTION COLON
+%token INBOUNDS
 ```
 
-2. associativity and precedence
-
-```c
-%left QUESTION COLON
-
-%left OROR
-%left ANDAND
-%left OR_OP
-%left XOR_OP
-%left AND_OP
-%left EQ NOTEQ
-%left LT GT LTEQ GTEQ
-%left SHL_OP SHR_OP
-%left PLUS MINUS
-%left MUL_OP DIV_OP MOD_OP
-%right NOT_OP
-```
-
-where 'left' is indicating the associativity and the 'rank/position' instead the precedence: so the lowest (going top-down: from lowest to highest).
-
-3. Since the ternary operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
+2) Since the inbounds operator is indeed an operator, not a new statement to add, we need to expand the **exp** clause.
 
 ```c
 exp
   : NUMBER
 .
 .
-  | exp QUESTION exp COLON exp
-  {
-    //the operator value that will be returned must be stored always in the $$ register
+  | INBOUNDS LPAR var_id ASSIGN var_id LSQUARE exp RSQUARE RPAR
+  { 
+    // 1^ check: first variable_id must be a scalar variable
+    if (isArray($3)){
+      yyerror("First param must be a scalar variable");
+      YYERROR;
+    }
+
+    // 2^ check: second variable_id must be an array
+    if (!isArray($5)){
+      yyerror("Second param must be an array");
+      YYERROR;
+    }
+
+    // label creation -> end of the operator program
+    t_label *end = createLabel(program);
+
+    // result initialization to zero (FALSE by default)
     $$ = getNewRegister(program);
+    genLI(program, $$, 0);
 
-    //labels creation:
-    //one for the ELSE part
-    t_label *Else = createLabel(program);  
-    //one for the END of the program
-    t_label *End = createLabel(program);
+    // array size
+    t_regID size = getNewRegister(program);
+    genADDI(program, size, REG_0, $5->arraySize);
 
-    //check the value of the first exp: 0(false) -jump-> Else label, 1(true) -> next instr.
+    // checks onn the array index
+    genBGE(program, $7, size, end); // above the upper threshold -> end
+    genBLT(program, $7, REG_0, end); // below zero -> end
 
-    //$1 register holds the exp1 value
-    //REG_0 is a special register containing 0 (zero)
-    genBEQ(program, $1, REG_0, Else);
+    // valid assignment
+    t_regID value = genLoadArrayElement(program, $5, $7);
+    genStoreRegisterToVariable(program, $3, value);
 
-    //TRUE case: exp2 will be returned
-    //$3 register holds the exp2 value
-    genADDI(program, $$, $3, 0);
+    // return TRUE
+    genLI(program, $$, 1);
 
-    //the value in $$ is the correct one so I can jump at the end of the program
-    genJ(program, End);
-
-    //FALSE case (after the :)
-    assignLabel(program, Else);
-
-    //$5 register holds the exp3 value
-    //exp3 will be returned
-    genADDI(program, $$, $5, 0); 
-
-    //end of the program
-    assignLabel(program, End);
+    // end of the operator program
+    assignLabel(program, end);
   }
 ```
 ## Visual Representation
 
-![250117_Visual](https://github.com/user-attachments/assets/529ec671-81ea-42b3-84d8-35ef6f834760)
+to add
 
 ## Testing
 
 1) run the command `make all` in order to let the compiler be aware about the new features/modifications
 
-2) added the [tests/ternary/ternary.c](https://github.com/GianlucaVigo/acse/wiki/2025%E2%80%9001%E2%80%9017-Exam-=-Ternary-operator#code-example) file
+2) added the [tests/inbounds/inbounds.c](#code-example) file
 
-3) run the command `./bin/acse ./tests/ternary/ternary.c -o ./tests/ternary/ternary.asm` to translate c code into assembly
+3) run the command `./bin/acse ./tests/inbounds/inbounds.c -o ./tests/inbounds/inbounds.asm` to translate c code into assembly
 
-4) run the command `./bin/asrv32im ./tests/ternary/ternary.asm -o ./tests/ternary/ternary.o` to translate assembly file into an object one
+4) run the command `./bin/asrv32im ./tests/inbounds/inbounds.asm -o ./tests/inbounds/inbounds.o` to translate assembly file into an object one
 
-5) run the command `./bin/simrv32im ./tests/ternary/ternary.o` to run the object file
+5) run the command `./bin/simrv32im ./tests/inbounds/inbounds.o` to run the object file
 
 6) see the results
 
-![250117_Results](https://github.com/user-attachments/assets/edfd5262-be39-42f1-9d1e-4999779d5b98)
+to add
 
 ## NB
 
@@ -161,7 +147,7 @@ exp
 
 * here's an image to show how the register naming works:
 
-![250117_RegisterNumbering](https://github.com/user-attachments/assets/b7d5a744-00fa-4c9f-9e5e-d67c88c7b315)
+to add
 
 * labels require first the **creation**
 
@@ -170,3 +156,19 @@ exp
  then the **assignment**
 
 > `assignLabel(program, LABELNAME)`
+
+* isArray()
+
+![immagine](https://github.com/user-attachments/assets/5233d588-7b7d-45f2-986c-c94b6289a0aa)
+
+* RegToVar()
+
+![immagine](https://github.com/user-attachments/assets/a3577cd5-a281-45b2-809c-d95355ab8732)
+
+* genBGE()
+
+![immagine](https://github.com/user-attachments/assets/706b44b1-6fc6-4f4f-9f84-5fb4c578002f)
+
+* genBLT()
+
+![immagine](https://github.com/user-attachments/assets/2d8b26a6-5163-427a-ac10-1270f641bfea)
