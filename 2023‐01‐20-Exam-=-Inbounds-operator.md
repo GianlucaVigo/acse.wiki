@@ -121,7 +121,7 @@ exp
 ```
 ## Visual Representation
 
-to add
+![230120-Visual](https://github.com/user-attachments/assets/d43150a6-8eeb-4c99-8b21-3496116a5173)
 
 ## Testing
 
@@ -147,7 +147,7 @@ to add
 
 * here's an image to show how the register naming works:
 
-to add
+![230120-RegNums](https://github.com/user-attachments/assets/8592bdbc-a300-4ad2-9a6a-6ce924cea317)
 
 * labels require first the **creation**
 
