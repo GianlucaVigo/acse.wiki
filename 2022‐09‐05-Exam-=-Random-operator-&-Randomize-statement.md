@@ -150,9 +150,6 @@ I take _random\_n_ and I multiply it by 1664525, then I add 1013904223 to this i
 
 The same number is then stored into random_n variable.
 
-## Visual Representation
-
-to add
 
 ## Testing
 
