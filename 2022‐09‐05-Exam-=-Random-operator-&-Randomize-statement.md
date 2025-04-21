@@ -177,7 +177,7 @@ The same number is then stored into random_n variable.
 
 * here's an image to show how the register naming works:
 
-to add
+![220905_asm](https://github.com/user-attachments/assets/c550574a-f929-46f8-a911-e5d55cf26520)
 
 * labels require first the **creation**
 
