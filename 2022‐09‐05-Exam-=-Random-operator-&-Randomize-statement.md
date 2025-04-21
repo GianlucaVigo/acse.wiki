@@ -113,8 +113,8 @@ randomize_statement
   : RANDOMIZE LPAR exp RPAR
   {
     printf("------ randomize statement ------\n");
-    genLI(program, random_n, 12345);
-    printf("random_n is set to 12345\n");
+    genADD(program, random_n, $3, REG_0);
+    printf("random_n is set to the specified expression\n");
   }
 ;
 ```
@@ -159,7 +159,7 @@ The same number is then stored into random_n variable.
 
 3) run the command `./bin/acse ./tests/random/random.c -o ./tests/random/random.asm` to translate c code into assembly
 
-![220905_asm](https://github.com/user-attachments/assets/947e0fb5-3dfb-4958-96e4-04ffde5bb15a)
+
 
 4) run the command `./bin/asrv32im ./tests/random/random.asm -o ./tests/random/random.o` to translate assembly file into an object one
 
