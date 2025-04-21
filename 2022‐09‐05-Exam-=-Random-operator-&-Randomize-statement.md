@@ -159,7 +159,7 @@ The same number is then stored into random_n variable.
 
 3) run the command `./bin/acse ./tests/random/random.c -o ./tests/random/random.asm` to translate c code into assembly
 
-
+![220905_asm](https://github.com/user-attachments/assets/acab3289-f147-4e2e-90a0-774260394427)
 
 4) run the command `./bin/asrv32im ./tests/random/random.asm -o ./tests/random/random.o` to translate assembly file into an object one
 
