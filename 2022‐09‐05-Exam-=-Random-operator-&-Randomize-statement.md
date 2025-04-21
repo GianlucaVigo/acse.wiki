@@ -159,12 +159,15 @@ The same number is then stored into random_n variable.
 
 3) run the command `./bin/acse ./tests/random/random.c -o ./tests/random/random.asm` to translate c code into assembly
 
+![220905_asm](https://github.com/user-attachments/assets/947e0fb5-3dfb-4958-96e4-04ffde5bb15a)
+
 4) run the command `./bin/asrv32im ./tests/random/random.asm -o ./tests/random/random.o` to translate assembly file into an object one
 
 5) run the command `./bin/simrv32im ./tests/random/random.o` to run the object file
 
 6) see the results
 
+![220905_Result](https://github.com/user-attachments/assets/22b84922-ce2d-4493-887b-429537c49e69)
 
 ## NB
 
