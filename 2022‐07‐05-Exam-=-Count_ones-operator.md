@@ -116,7 +116,7 @@ exp
 ```
 ## Visual Representation
 
-to add
+![220705_Visual](https://github.com/user-attachments/assets/923edd40-815b-49a7-ab05-a1e7c8fde46b)
 
 ## Testing
 
@@ -142,7 +142,7 @@ to add
 
 * here's an image to show how the register naming works:
 
-to add
+![220705_RegNum](https://github.com/user-attachments/assets/3be14825-4763-42f2-a4c9-07b9f485aae7)
 
 * labels require first the **creation**
 
@@ -153,3 +153,6 @@ to add
 > `assignLabel(program, LABELNAME)`
 
 * genSRA()
+
+![Screenshot from 2025-04-23 22-25-47](https://github.com/user-attachments/assets/81b97f72-e159-4f16-a833-6b014f79cf19)
+
