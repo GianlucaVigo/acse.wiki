@@ -36,7 +36,9 @@ In the second assignment, the value of _count\_ones_ is 13, as the binary repres
 
 Finally, in the third assignment, the value -1 is represented in binary by 32 _one_'s because of the two's complement notation. As a result, the _count\_ones_ is 32.
 
+Binary representation of -16: 1111111111110000 -> 12 digits set to '1'
 
+Binary representation of 19: 0000000000010011 -> 3 digits set to '1'
 
 ## Resolution
 **scanner.l**
